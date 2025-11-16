@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAVORIT SONG - Banii</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+    body {background:white; padding-bottom:80px; color:black; transition:background 0.8s ease;}
+    /* BACKGROUND STIKER */
+    .sticker-bg {
+      position:fixed; top:0; left:0; width:100%; height:100%;
+      z-index:-1; pointer-events:none; opacity:0.13;
+      background-repeat:repeat; background-size:180px;
+      background-image:
+        url('lol.jpg'), url('lal.jpg'), url('lil.jpg'), url('yaha.jpg'),
+        url('yayaya.jpg'), url('gagaga.jpg'), url('yuhu.jpg'), url('yihi.png'),
+        url('ql.png'), url('bgi.jpg'), url('TITI.jpg'), url('qq.jpg'),
+        url('ww.jpg'), url('fck.jpg'), url('12.jpg'), url('.jpg');
+    }
+
+    header {
+      padding:30px 50px; display:flex; justify-content:space-between;
+      align-items:center; background:transparent;
+    }
+    header h1 {font-size:28px; font-weight:700;}
+    .top-right-btns {position:absolute; top:25px; right:40px; display:flex; gap:15px;}
+    .navbtn {
+      padding:12px 28px; border-radius:12px; text-decoration:none;
+      font-weight:700; color:black; border:1px solid rgba(0,0,0,0.15);
+      backdrop-filter: blur(10px); transition:.3s; box-shadow:0 0 12px rgba(0,150,255,0.35);
+    }
+    .navbtn:hover {transform:scale(1.12) translateY(-4px); box-shadow:0 0 22px rgba(0,150,255,0.9);}
+
+    .title-box {text-align:center; margin-top:40px; padding:40px;}
+    .header-img {width:300px; border-radius:15px; box-shadow:0 8px 22px rgba(0,0,0,0.25);}
+
+    .grid {
+      margin-top:40px; display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:35px; padding:0 60px;
+    }
+
+    .card {
+      background:white; border-radius:18px; padding:18px;
+      border:1px solid #e2e2e2; box-shadow:0 6px 18px rgba(0,0,0,0.12);
+      transition:.35s; position:relative; overflow:hidden;
+    }
+
+    .card:hover {transform:translateY(-10px); box-shadow:0 0 20px #00d9ff;}
+    .card img {width:100%; border-radius:15px; cursor:pointer; display:block; transition:box-shadow .3s, transform .3s;}
+
+    /* glow when playing */
+    .playing img { box-shadow: 0 10px 40px rgba(0,170,255,0.45); transform: scale(1.02); }
+
+    /* PLAY / PAUSE buttons */
+    .controls { display:flex; gap:10px; margin-top:12px; }
+    .play-btn, .pause-btn {
+      flex:1; padding:10px 12px; border-radius:10px; border:1px solid rgba(0,0,0,0.12);
+      background:rgba(255,255,255,0.9); font-weight:600; cursor:pointer; transition:.18s;
+    }
+    .play-btn:hover, .pause-btn:hover { transform:translateY(-3px); }
+    .pause-btn { display:none; background:#111; color:#fff; }
+
+    /* waveform container */
+    .waveform {
+      height:44px; display:flex; align-items:flex-end; gap:3px; margin-top:12px;
+    }
+    .wave {
+      width:5px; background:#111; border-radius:20px; height:6px; transition:height .08s linear, background .2s;
+      opacity:0.9;
+    }
+
+    /* progress */
+    .progress-bar { width:100%; height:6px; background:#eee; border-radius:10px; margin-top:10px; overflow:hidden; }
+    .progress { height:100%; width:0%; background:#111; transition:width .08s linear; }
+
+    /* song title small */
+    .song-title { margin-top:10px; font-weight:700; font-size:16px; color:#111; }
+
+    /* responsive */
+    @media (max-width:900px){
+      .grid { padding:0 18px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+      .header-img{width:200px;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sticker-bg"></div>
+
+
+  <header>
+    <h1> Portofolio Banii</h1>
+    <div class="top-right-btns">
+      <a href="index.html" class="navbtn">🏠 Home</a>
+      <a href="javascript:history.back()" class="navbtn">← Kembali</a>
+    </div>
+  </header>
+
+  <div class="title-box">
+    <img src="haho.jpg" class="header-img" alt="header">
+    <h1>Favorit song</h1>
+    <p>hmmmm.</p>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <script>
+  /* ---------- CONFIG SONGS ---------- */
+  const songs = [
+    { img: 'SONGG.jpg', title: 'Back to Friends', file: 'backto.mp3', fallbackBg: ['#222','#555'] },
+    { img: 'SONGGG.jpg', title: 'Sailor Song', file: 'sailor.mp3', fallbackBg: ['#a89','#c5b'] },
+    { img: 'SONGGGG.jpg', title: 'Perfect', file: 'perfect.mp3', fallbackBg: ['#2a9','#7fd'] },
+    { img: 'SONGGGGG.jpg', title: 'Here With Me', file: 'here with me.mp3', fallbackBg: ['#f4c','#cde'] }
+  ];
+
+  /* ---------- BUILD UI ---------- */
+  const grid = document.getElementById('grid');
+  songs.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = 'card' + i;
+    card.innerHTML = `
+      <img src="${s.img}" alt="${s.title}" id="img${i}">
+      <div class="song-title">${s.title}</div>
+      <div class="controls">
+        <button class="play-btn" id="play${i}">Play</button>
+        <button class="pause-btn" id="pause${i}">Pause</button>
+      </div>
+      <div class="waveform" id="wave${i}">${'<div class="wave"></div>'.repeat(28)}</div>
+      <div class="progress-bar"><div class="progress" id="progress${i}"></div></div>
+      <audio id="audio${i}" src="${s.file}"></audio>
+    `;
+    grid.appendChild(card);
+
+    // attach click handlers
+    document.getElementById('play' + i).addEventListener('click', () => playSong(i));
+    document.getElementById('pause' + i).addEventListener('click', () => pauseSong(i));
+    document.getElementById('img' + i).addEventListener('click', () => playSong(i));
+  });
+
+  /* ---------- AUDIO / VISUAL ---------- */
+  let audioCtx = null;
+  let analyserNodes = [];
+  let sourceNodes = [];
+  let rafIds = [];
+  const audioEls = songs.map((_, i) => document.getElementById('audio' + i));
+
+  function ensureAudioContext() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      // create analyser per audio element
+      audioEls.forEach((audioEl, i) => {
+        const src = audioCtx.createMediaElementSource(audioEl);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.85;
+        src.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        analyserNodes[i] = analyser;
+        sourceNodes[i] = src;
+      });
+    }
+  }
+
+  /* ---------- DOMINANT COLOR (soft pastel) ---------- */
+  function getAverageColorFromImage(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = 'Anonymous';
+      img.src = src;
+      img.onload = () => {
+        // draw small canvas to sample
+        const w = 100, h = 100;
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        // draw centered/or scaled
+        ctx.drawImage(img, 0, 0, w, h);
+        try {
+          const data = ctx.getImageData(0,0,w,h).data;
+          let r=0,g=0,b=0,count=0;
+          for (let i=0;i<data.length;i+=4) {
+            const alpha = data[i+3];
+            if (alpha < 125) continue;
+            r += data[i];
+            g += data[i+1];
+            b += data[i+2];
+            count++;
+          }
+          if (count === 0) return reject('no-pixels');
+          r = Math.round(r/count);
+          g = Math.round(g/count);
+          b = Math.round(b/count);
+          resolve([r,g,b]);
+        } catch(e) {
+          reject(e);
+        }
+      };
+      img.onerror = (e) => reject(e);
+    });
+  }
+
+  function toPastel(rgb, strength=0.6) {
+    // blend with white for soft pastel: pastel = mix(color, white, strength)
+    const [r,g,b] = rgb;
+    const pr = Math.round(r + (255 - r) * strength);
+    const pg = Math.round(g + (255 - g) * strength);
+    const pb = Math.round(b + (255 - b) * strength);
+    return `rgb(${pr}, ${pg}, ${pb})`;
+  }
+
+  async function setSoftGradientFromImage(imgSrc, fallback) {
+    try {
+      const avg = await getAverageColorFromImage(imgSrc);
+      const c1 = toPastel(avg, 0.6);
+      const c2 = toPastel(avg, 0.85);
+      document.body.style.background = `linear-gradient(135deg, ${c1}, ${c2})`;
+      // adapt progress/wave colors: (we set progress color to dark of pastel)
+      const progressEls = document.querySelectorAll('.progress');
+      progressEls.forEach(el => el.style.background = `rgba(0,0,0,0.9)`);
+      // waveform color: invert to white if bg is dark-ish (we'll keep dark lines for clarity)
+      const waveEls = document.querySelectorAll('.wave');
+      waveEls.forEach(w => w.style.background = '#111');
+    } catch (err) {
+      // fallback gradient if detection fails
+      if (fallback && fallback.length >= 2) {
+        document.body.style.background = `linear-gradient(135deg, ${fallback[0]}, ${fallback[1]})`;
+      } else {
+        document.body.style.background = 'linear-gradient(135deg, #f6f6f6,#ffffff)';
+      }
+    }
+  }
+
+  async function playSong(index) {
+    ensureAudioContext();
+    if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
+
+    // stop others
+    audioEls.forEach((a, i) => {
+      if (i !== index) {
+        a.pause(); a.currentTime = 0;
+        hidePause(i); resetProgress(i); stopWave(i);
+        document.getElementById('card' + i).classList.remove('playing');
+      }
+    });
+
+    // attempt to set soft gradient based on image; use fallback from config
+    const imgSrc = songs[index].img;
+    setSoftGradientFromImage(imgSrc, songs[index].fallbackBg);
+
+    // play selected
+    const a = audioEls[index];
+    a.volume = 0.92;
+    a.play().catch(() => { /* ignore play errors */ });
+
+    // UI
+    showPause(index);
+    document.getElementById('card' + index).classList.add('playing');
+
+    // start waveform and progress
+    startWave(index);
+    startProgress(index);
+  }
+
+  function pauseSong(index) {
+    const a = audioEls[index];
+    a.pause();
+    hidePause(index);
+    document.getElementById('card' + index).classList.remove('playing');
+    stopWave(index);
+  }
+
+  function showPause(i) {
+    document.getElementById('play' + i).style.display = 'none';
+    document.getElementById('pause' + i).style.display = 'block';
+  }
+  function hidePause(i) {
+    document.getElementById('play' + i).style.display = 'block';
+    document.getElementById('pause' + i).style.display = 'none';
+  }
+
+  /* ---------- Waveform animation (smooth) ---------- */
+  function startWave(i) {
+    const analyser = analyserNodes[i];
+    if (!analyser) return;
+    const waves = document.querySelectorAll('#wave' + i + ' .wave');
+    const bufferLength = analyser.frequencyBinCount;
+    const dataArray = new Uint8Array(bufferLength);
+
+    function draw() {
+      analyser.getByteFrequencyData(dataArray);
+      for (let j = 0; j < waves.length; j++) {
+        const valIndex = Math.floor((j / waves.length) * bufferLength);
+        const v = dataArray[valIndex] / 255; // 0..1
+        const min = 6;
+        const max = 40;
+        const h = Math.max(min, Math.floor(min + (max - min) * v));
+        waves[j].style.height = h + 'px';
+        waves[j].style.opacity = 0.95;
+      }
+      rafIds[i] = requestAnimationFrame(draw);
+    }
+    if (rafIds[i]) cancelAnimationFrame(rafIds[i]);
+    draw();
+  }
+
+  function stopWave(i) {
+    if (rafIds[i]) { cancelAnimationFrame(rafIds[i]); rafIds[i] = null; }
+    const waves = document.querySelectorAll('#wave' + i + ' .wave');
+    waves.forEach(w => w.style.height = '6px');
+  }
+
+  /* ---------- Progress bar ---------- */
+  const progressRaf = [];
+  function startProgress(i) {
+    const a = audioEls[i];
+    const progressEl = document.getElementById('progress' + i);
+
+    function tick() {
+      if (a.duration && !isNaN(a.duration)) {
+        const pct = (a.currentTime / a.duration) * 100;
+        progressEl.style.width = pct + '%';
+      }
+      if (!a.paused) {
+        progressRaf[i] = requestAnimationFrame(tick);
+      } else {
+        cancelAnimationFrame(progressRaf[i]);
+      }
+    }
+    cancelAnimationFrame(progressRaf[i]);
+    tick();
+
+    a.onended = () => {
+      hidePause(i);
+      progressEl.style.width = '0%';
+      document.getElementById('card' + i).classList.remove('playing');
+      stopWave(i);
+      // restore body bg to white
+      document.body.style.background = 'white';
+    };
+  }
+
+  function resetProgress(i) {
+    const progressEl = document.getElementById('progress' + i);
+    progressEl.style.width = '0%';
+    cancelAnimationFrame(progressRaf[i]);
+  }
+
+  /* ---------- init: hide pause buttons ---------- */
+  songs.forEach((_, i) => hidePause(i));
+
+  // ambient bgm play attempt
+  document.addEventListener('DOMContentLoaded', () => {
+    const bg = document.getElementById('bgm');
+    bg.volume = 0.25;
+    bg.play().catch(()=>{ /* user interaction required */});
+  });
+
+  </script>
+
+</body>
+</html>

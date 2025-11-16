@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cihuyy - Banii</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: transparent;
+      color: #222;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* STICKER WALLPAPER */
+    #stickerContainer {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 120px);
+      grid-auto-rows: 120px;
+      justify-content: center;
+      align-content: center;
+      opacity: 0.25;
+    }
+
+    .sticker {
+      width: 90px;
+      margin: auto;
+      opacity: 0.6;
+    }
+
+    /* HEADER */
+    header {
+      padding: 25px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #444;
+      font-weight: 500;
+      transition: .2s ease;
+    }
+
+    nav a:hover { color: #000; }
+
+    /* HERO */
+    .hero {
+      padding: 110px 60px;
+      display: flex;
+      gap: 50px;
+      align-items: center;
+      background: rgba(250,250,250,0.4);
+      backdrop-filter: blur(5px);
+      border-radius: 18px;
+      margin: 40px;
+    }
+
+    .hero-text { flex: 1; }
+
+    .hero-text h1 {
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #111;
+    }
+
+    .hero-text p {
+      margin-top: 18px;
+      max-width: 550px;
+      color: #555;
+      font-size: 17px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      background: #111;
+      color: white;
+      margin-top: 30px;
+      display: inline-block;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: .3s;
+    }
+
+    .btn:hover { background: #333; transform: translateY(-3px); }
+
+    .hero-img-box { flex: 1; display: flex; justify-content: center; }
+
+    .hero-img-box img {
+      width: 420px;
+      border-radius: 18px;
+      object-fit: cover;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.09);
+      transition: opacity .6s ease;
+    }
+
+    /* SECTION */
+    .section {
+      padding: 80px 60px;
+      background: rgba(255,255,255,0.35);
+      backdrop-filter: blur(4px);
+      border-radius: 18px;
+      margin: 40px;
+    }
+
+    .section h2 {
+      font-size: 36px;
+      margin-bottom: 35px;
+      font-weight: 700;
+      color: #111;
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 60px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 15px;
+      border: 1px solid #eaeaea;
+      transition: .3s;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+      text-decoration: none;
+      color: #222;
+    }
+
+    /* FIXED SIZE (ORIGINAL SIZE) */
+    .card img {
+      width: 100%;
+      height: 220px;      /* ukuran asli */
+      object-fit: cover; /* biar gak melebar */
+      border-radius: 14px;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+    }
+
+    /* CONTACT */
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 17px;
+    }
+
+    .contact-row svg {
+      width: 22px; height: 22px; opacity: .8;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 40px;
+      background: rgba(250,250,250,0.35);
+      backdrop-filter: blur(4px);
+      margin: 40px;
+      border-radius: 18px;
+      font-size: 14px;
+      color: #777;
+      clear: both;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- STICKER WALLPAPER -->
+  <div id="stickerContainer"></div>
+
+  <header>
+    <h1 style="font-weight:700; font-size:26px;">Banii cihuyy</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Heyyo, gw <span style="color:#8e0404;">Banii</span></h1>
+      <h1>Graphic Designer</h1>
+      <p>Sebenarnya gw seorang Graphic Designer yang gabut aja sih.</p>
+      <a href="#work" class="btn">Explore My Work</a>
+    </div>
+
+    <div class="hero-img-box">
+      <img id="heroImg" src="1.jpg" alt="">
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2>About Me</h2>
+    <p style="max-width:750px;">
+      gw  <b>Banii</b>, seorang penikmat mie ayam dan penikmat film kalo ditanya  pengen jadi apa.
+    gw sih  mau jadi sutradara sih,menurut gw keren aja gitu ngeliat cerita yang kita bikin ada di bioskop.</p>
+  </section>
+
+  <section id="work" class="section">
+    <h2>My Work</h2>
+    <div class="grid">
+      <a href="poster.html" class="card">
+        <img src="ytt.jpg">
+        <p style="margin-top:10px;">Poster Design</p>
+      </a>
+
+      <a href="SONG.html" class="card">
+        <img src="HIHIHI.jpg">
+        <p style="margin-top:10px;">FAVORIT SONG</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <h2>Contact</h2>
+
+    <div class="contact-row">
+      <svg fill="#000" viewBox="0 0 24 24"><path d="M12 13.5 2 6.75V18c0 .825.675 1.5 1.5 1.5h17c.825 0 1.5-.675 1.5-1.5V6.75L12 13.5Zm0-2.25L2 4.5h20L12 11.25Z"/></svg>
+      <p><b>uhuybaniin@gmail.com</b></p>
+    </div>
+
+    <div class="contact-row">
+      <svg fill="#000" viewBox="0 0 24 24"><path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm5 5a5 5 0 110 10 5 5 0 010-10zm6-1a1 1 0 110 2 1 1 0 010-2z"/></svg>
+      <p><b>Baniiiaja</b></p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Portfolio by Banii
+  </footer>
+
+  <!-- BGM -->
+  <audio id="bgMusic" autoplay loop muted hidden>
+    <source src="ssstik.io_1763302515197.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const bg = document.getElementById("bgMusic");
+    document.addEventListener("click", () => bg.muted = false);
+    document.addEventListener("scroll", () => bg.muted = false);
+  </script>
+
+  <!-- ROTATE IMAGE -->
+  <script>
+    const images = ["HUHUHU.jpg", "GUUU.jpg", "HOHOHO.jpg"];
+    let cur = 0;
+    const hero = document.getElementById("heroImg");
+
+    setInterval(() => {
+      hero.style.opacity = 0;
+      setTimeout(() => {
+        cur = (cur + 1) % images.length;
+        hero.src = images[cur];
+        hero.style.opacity = 1;
+      }, 600);
+    }, 5000);
+  </script>
+
+  <!-- STICKER WALLPAPER -->
+  <script>
+    const stickerContainer = document.getElementById("stickerContainer");
+    const stickerImages = ["AAAAA.jpg", "AAAAAA.jpg", "aa.png"];
+
+    function generatePatternWallpaper() {
+      const totalCells = Math.ceil(window.innerWidth / 20) * Math.ceil(window.innerHeight / 40);
+      for (let i = 0; i < totalCells; i++) {
+        const img = document.createElement("img");
+        img.src = stickerImages[i % stickerImages.length];
+        img.classList.add("sticker");
+        stickerContainer.appendChild(img);
+      }
+    }
+    generatePatternWallpaper();
+  </script>
+
+</body>
+</html>
+
+

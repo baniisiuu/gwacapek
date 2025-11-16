@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poster Design - Banii</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+
+    body {
+      background:white;
+      padding-bottom:80px;
+      color:black;
+    }
+
+    /* 🔥 BACKGROUND STIKER BANYAK */
+    .sticker-bg {
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      z-index:-1;
+      pointer-events:none;
+      opacity:0.13;
+      background-repeat:repeat;
+      background-size:180px;
+      background-image:
+        url('lol.jpg'),
+        url('lal.jpg'),
+        url('lil.jpg'),
+        url('yaha.jpg'),
+        url('yayaya.jpg'),
+        url('gagaga.jpg'),
+        url('yuhu.jpg'),
+        url('yihi.png'),
+        url('ql.png'),
+        url('bgi.jpg'),
+        url('TITI.jpg'),
+        url('qq.jpg'),
+        url('ww.jpg'),
+        url('fck.jpg'),
+        url('12.jpg'),
+        url('.jpg'),
+        url('TITI.jpg'),
+        url('bgi.jpg'),
+        url('ww.jpg'),
+        url('qq.jpg');
+    }
+
+    header {
+      position:relative;
+      width:100%;
+      padding:30px 50px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:transparent;
+    }
+
+    header h1 {
+      font-size:28px;
+      font-weight:700;
+      color:black;
+    }
+
+    .top-right-btns {
+      position:absolute;
+      top:25px;
+      right:40px;
+      display:flex;
+      gap:15px;
+    }
+
+    .navbtn {
+      padding:12px 28px;
+      background:rgba(255,255,255,0.05);
+      color:black;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:700;
+      border:1px solid rgba(0,0,0,0.15);
+      backdrop-filter: blur(10px);
+      transition:0.3s ease;
+      box-shadow:0 0 12px rgba(0,150,255,0.35);
+    }
+
+    .navbtn:hover {
+      transform:scale(1.12) translateY(-4px);
+      box-shadow:0 0 22px rgba(0,150,255,0.9);
+      letter-spacing:1px;
+    }
+
+    /* 🔥 BACKGROUND PUTIH DIHAPUS */
+    .title-box {
+      text-align:center;
+      margin-top:40px;
+      width:80%;
+      margin-left:auto;
+      margin-right:auto;
+      padding:40px;
+      border-radius:20px;
+      background:transparent;
+    }
+
+    .header-image-wrapper {
+      width:100%;
+      display:flex;
+      justify-content:center;
+      margin-bottom:25px;
+    }
+
+    .header-img {
+      width:300px;
+      border-radius:15px;
+      box-shadow:0 8px 22px rgba(0,0,0,0.25);
+    }
+
+    .title-box h1 {
+      font-size:55px;
+      font-weight:700;
+    }
+
+    .grid {
+      margin-top:40px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:35px;
+      padding:0 60px;
+    }
+
+    .card {
+      background:white;
+      border-radius:18px;
+      padding:18px;
+      border:1px solid #e2e2e2;
+      box-shadow:0 6px 18px rgba(0,0,0,0.12);
+      transition:.35s ease;
+    }
+
+    .card:hover {
+      transform:translateY(-10px);
+      box-shadow:0 0 20px #00d9ff;
+    }
+
+    .card img {
+      width:100%;
+      border-radius:15px;
+    }
+
+    /* 🔥 ANIMASI STIKER TERBANG */
+    .floating-stickers {
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    .floating-stickers img {
+      position:absolute;
+      right:-80px;
+      opacity:0.35;
+      filter:drop-shadow(0 0 8px rgba(0,0,0,0.15));
+    }
+
+    @keyframes flyLeft {
+      from { transform:translateX(0) rotate(0deg); }
+      to { transform:translateX(-120vw) rotate(360deg); }
+    }
+
+    .fly {
+      animation-name:flyLeft;
+      animation-timing-function:linear;
+      animation-iteration-count:1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔥 BACKGROUND STIKER -->
+  <div class="sticker-bg"></div>
+
+  <!-- 🔥 STIKER TERBANG -->
+  <div class="floating-stickers"></div>
+
+  <!-- 🎵 BGM AUTOPLAY -->
+  <audio id="bgm" autoplay loop hidden>
+    <source src="ssstik.io_1763302515197.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const audio = document.getElementById("bgm");
+      audio.volume = 0.5;
+
+      audio.play().catch(() => {
+        document.body.addEventListener("click", () => {
+          audio.play();
+        }, { once: true });
+      });
+    });
+
+    /* 🔥 SCRIPT STIKER TERBANG */
+    const stickers = [
+      "bgi.jpg",
+      "lol.jpg",
+      "yihi.png",
+      "yuhu.jpg",
+      "yaha.jpg",
+      "lal.jpg",
+      "ww.jpg",
+      "TITI.jpg",
+      "ql.jpg",
+      "lil.jpg"
+    ];
+
+    function createSticker() {
+      const container = document.querySelector(".floating-stickers");
+      const img = document.createElement("img");
+      img.src = stickers[Math.floor(Math.random() * stickers.length)];
+      img.classList.add("fly");
+
+      const size = Math.floor(Math.random() * 80) + 80;
+      img.style.width = size + "px";
+
+      img.style.top = Math.random() * 100 + "vh";
+      img.style.animationDuration = (Math.random() * 8 + 5) + "s";
+
+      container.appendChild(img);
+
+      setTimeout(() => img.remove(), 15000);
+    }
+
+    setInterval(createSticker, 600);
+  </script>
+
+  <header>
+    <h1> Portofolio Banii</h1>
+
+    <div class="top-right-btns">
+      <a href="index.html" class="navbtn">🏠 Home</a>
+      <a href="javascript:history.back()" class="navbtn">← Kembali</a>
+    </div>
+  </header>
+
+  <div class="title-box">
+    <div class="header-image-wrapper">
+      <img src="jk.png" alt="Foto Header Poster" class="header-img">
+    </div>
+
+    <h1>Poster Design</h1>
+    <p>knoww knoww laa.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card"><img src="gagaga.jpg" /><p>football poster</p></div>
+    <div class="card"><img src="2b4f08668c11507867d8b98c03990f9d.jpg" /><p>food poster</p></div>
+    <div class="card"><img src="a59d89a06899c2af46b15c099854b553.jpg" /><p>Poster Musisi</p></div>
+    <div class="card"><img src="7fdc4e58b5f2fd4d1c3dbfab0a9c81a0.jpg" /><p>Poster 3D</p></div>
+  </div>
+
+</body>
+</html>
